@@ -60,7 +60,7 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
             }).ToList();
             return View(model);
         }
-        [HttpPost]
+        [HttpGet]
         public async Task<IActionResult> DeleteBid(BidsOutPutViewModel model, CancellationToken cancellationToken)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
@@ -108,13 +108,13 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
                 }
 
                 var errorMesage = "You Cant Add Comment to this action";
-                return View("MyBids", errorMesage);
+                return View("MyBidsError", errorMesage);
             }
             else
             {
 
                 var errorMesage = "You Cant Add Comment to this action";
-                return View("MyBids",errorMesage);
+                return View("MyBidsError",errorMesage);
             }
         }
         [HttpPost]

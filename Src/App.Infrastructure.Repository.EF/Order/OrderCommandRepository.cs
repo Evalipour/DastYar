@@ -18,17 +18,18 @@ public class OrderCommandRepository : IOrderCommandRepository
     public async Task<int> Add(OrderDto orderDto, CancellationToken cancellationToken)
     {
         var order = new Order();
+        order.ExpertId = orderDto.ExpertId;
         order.ServiceId = orderDto.ServiceId;
         order.BasePrice = orderDto.BasePrice;
         order.OrderStatus = orderDto.OrderStatus;
         order.CustomerId = orderDto.CustomerId;
         order.CreatedAt = DateTime.Now;
         order.PrefferedDateTime = orderDto.PrefferedDateTime;
-        order.ExpertId = orderDto.ExpertId;
         order.Discription = orderDto.Discription;
         order.IsDeleted = false;
 
         await _appDbContext.AddAsync(order);
+       
         await _appDbContext.SaveChangesAsync(cancellationToken);
         return order.Id;
 
@@ -47,7 +48,7 @@ public class OrderCommandRepository : IOrderCommandRepository
             order.PrefferedDateTime = orderDto.PrefferedDateTime;
             order.ExpertId = orderDto.ExpertId;
             order.Discription = orderDto.Discription;
-
+          
             await _appDbContext.SaveChangesAsync(cancellationToken);
         }
         else

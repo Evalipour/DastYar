@@ -27,6 +27,7 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
         private readonly IExpertAppService _expertAppService;
         private readonly IBidAppService _bidAppService;
         private readonly ICommentAppService _commentAppService;
+        private readonly ILogger<OrderController> _logger;
 
         public OrderController(IServiceAppService serviceAppService,
             IOrderAppService orderAppService,
@@ -34,7 +35,8 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
             UserManager<AppUser> userManager,
             IExpertAppService expertAppService,
             IBidAppService bidAppService,
-            ICommentAppService commentAppService)
+            ICommentAppService commentAppService,
+            ILogger<OrderController> logger)
         {
             _serviceAppService = serviceAppService;
             _orderAppService = orderAppService;
@@ -43,16 +45,25 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
             _expertAppService = expertAppService;
             _bidAppService = bidAppService;
             _commentAppService = commentAppService;
-
+           _logger = logger;
         }
 
         [HttpGet]
         public async Task<IActionResult> OpenOrderList(CancellationToken cancellationToken)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            _logger.LogInformation("user with id={UserId} in {MethodeName} ", userId, nameof(OpenOrderList));
             var expert = await _expertAppService.Get(userId, cancellationToken);
+            if (expert == null)
+            {
+                _logger.LogWarning("Expert not found for user {UserId} in {MethodName}", userId, nameof(OpenOrderList));
+                return NotFound();
+            }
             var expertOpenOrder = await _orderAppService.GetOpenOrders(expert.Id, cancellationToken);
-           var model= expertOpenOrder.Select(m=>new OpenOrderOutPutViewModel()
+            _logger.LogInformation("Retrieved {OrderCount} open orders for expert {ExpertId} in {MethodName}",
+                expertOpenOrder.Count(), expert.Id, nameof(OpenOrderList));
+
+            var model = expertOpenOrder.Select(m=>new OpenOrderOutPutViewModel()
             {
                 OrderStatus=m.OrderStatus,
                 Discription=m.Discription,
@@ -79,6 +90,7 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
             {
                 OrderId = orderId,
                 ExpertId = expert.Id,
+               
             };
 
             return View(model);
@@ -92,7 +104,7 @@ namespace App.EndPoint.UI.Areas.Expert.Controllers
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var expert = await _expertAppService.Get(userId, cancellationToken);
             var bidId=  await _orderAppService.SelectOrder(expert.Id,model.OrderId,model.SuggestedPrice,cancellationToken);
-                return View("BidId", bidId);
+                return View();
             }
             return View(model);
         }

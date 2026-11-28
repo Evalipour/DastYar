@@ -51,12 +51,12 @@
                             <td>@item.CreatedAt</td>
                             <td>
                                 <a class="btn btn-primary" asp-area="Expert" asp-controller="Home" asp-action="Index">بازگشت</a>
-                                <form asp-area="Expert" asp-controller="Bid" asp-action="DeleteBid" method="post">
-                                    <button type="submit" class=" btn btn-danger" onsubmit="return confirm('آیا از حذف این پیشنهاد مطمئن هستید؟');">حذف</button>
-                                </form>
-                                <form asp-area="Expert" asp-controller="Bid" asp-action="Comment" method="get">
-                                    <button type="submit" class=" btn btn-primary">ثبت دیدگاه</button>
-                                </form>
+                                <a class="btn btn-danger" asp-area="Expert" asp-controller="Bid" asp-action="DeleteBid" asp-route-id="@item.Id">
+                                    حذف
+                                </a>
+                                <a asp-area="Expert" asp-controller="Bid" asp-action="Comment" asp-route-id="@item.Id" class="btn btn-primary">
+                                    ثبت دیدگاه
+                                </a>
                             </td>
                         </tr>
                         row++;

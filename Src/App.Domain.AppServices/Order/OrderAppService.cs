@@ -166,6 +166,7 @@ namespace App.Domain.AppServices.Order
 
             // ثبت پیشنهاد
             var bidId = await _bidService.Add( expertId,orderId,suggestedPrice,cancellationToken);
+           
 
             return bidId;
         }

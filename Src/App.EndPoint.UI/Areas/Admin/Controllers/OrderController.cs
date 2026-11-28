@@ -102,14 +102,14 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
                 var orderDto = new OrderDto()
                 {
                     Id = model.Id,
-                    BasePrice = model.BasePrice,
-                    CustomerId = model.CustomerId,
                     Discription = model.Discription,
-                    PrefferedDateTime = model.PrefferedDateTime,
-                    ExpertId = model.ExpertId,
-                    ServiceId = model.ServiceId,
-                    OrderStatus = model.OrderStatus,
+                    BasePrice = model.BasePrice,
                     CreatedAt = model.CreatedAt,
+                    PrefferedDateTime = model.PrefferedDateTime,
+                    CustomerId = model.CustomerId,
+                    ExpertId = model.ExpertId,
+                    OrderStatus = model.OrderStatus,
+                    ServiceId = model.ServiceId,
                 };
                 await _orderAppService.Update(orderDto, cancellationToken);
                 return LocalRedirect("~/");
@@ -138,6 +138,8 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
             };
             return View(orderViewModel);
         }
+
+
         [HttpGet]
         public async Task<IActionResult> Create()
         {

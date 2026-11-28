@@ -9,6 +9,9 @@ public class ChangePasswordViewModel
     [Display(Name = "نام کاربری")]
     public string UserName { get; set; }
 
+    [Required]
+    [Display(Name = "ایمیل ")]
+    public string Email { get; set; }
 
     [Required]
     [StringLength(maximumLength: 20, ErrorMessage = "{0}کلمه عبور حداقل {1} کارکتر و حداکثر {2} کارکتر باشد", MinimumLength = 6)]

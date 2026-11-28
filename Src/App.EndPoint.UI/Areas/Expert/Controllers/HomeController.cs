@@ -47,13 +47,13 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Expert.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> FavoriteService(int userId, CancellationToken cancellationToken)
+        public async Task<IActionResult> FavoriteService( CancellationToken cancellationToken)
         {
             var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
                 return NotFound();
-            if (id == userId)
+            if (id == user.Id)
             {
             var expert = await _expertAppService.Get(id, cancellationToken);
                 if (expert == null)
@@ -70,7 +70,7 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Expert.Controllers
             }
             var model = new ExpertFavoriteServiceViewModel()
             {
-                UserId = userId,
+                UserId = id,
                 ExpertId = expert.Id,
                Services=serviceList,
 
@@ -110,18 +110,18 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Expert.Controllers
             return View(model);
         }
         [HttpGet]
-        public async Task<IActionResult> UpdateProfile(int userId, CancellationToken cancellationToken)
+        public async Task<IActionResult> UpdateProfile( CancellationToken cancellationToken)
         {
             var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var user = await _userManager.FindByIdAsync(userId.ToString());
-            var expert = await _expertAppService.Get(userId, cancellationToken);
+            var user = await _userManager.FindByIdAsync(id.ToString());
+            var expert = await _expertAppService.Get(id, cancellationToken);
             if (user == null)
             {
                 return NotFound();
             }
             var model = new UpdateExpertProfileViewModel()
             {
-                UserId = userId,
+                UserId = id,
                 Address = user.Address,
                 Email = user.Email,
                 LastName = user.LastName,
@@ -156,7 +156,7 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Expert.Controllers
                     FileTypeId = fileTypeId,
                 };
                 var fileId = await _appFileAppService.Add(appFileDto, cancellationToken);
-                await _expertAppService.Update(model.UserId, model.Name, model.PhoneNumber, model.Email, model.UserName, model.Address, fileId, cancellationToken);
+                await _expertAppService.Update(model.UserId, model.Name, model.PhoneNumber, model.Email, model.UserName, model.Address,model.LastName,fileId, cancellationToken);
                 return View("Index");
             }
             else

@@ -23,7 +23,7 @@ public class BidCommandRepository:IBidCommandRepository
         bid.SuggestedPrice= bidDto.SuggestedPrice;
         bid.CreatedAt=DateTime.Now;
         bid.IsDeleted = false;
-        bid.ExpertId = bidDto.ExpertId;
+        bid.ExpertId = (int)bidDto.ExpertId;
 
         await _appDbContext.AddAsync(bid,cancellationToken);
         await _appDbContext.SaveChangesAsync(cancellationToken);
@@ -44,7 +44,7 @@ public class BidCommandRepository:IBidCommandRepository
             bid.OrderId = bidDto.OrderId;
             bid.SuggestedPrice= bidDto.SuggestedPrice;
             bid.CreatedAt=bidDto.CreatedAt;
-            bid.ExpertId= bidDto.ExpertId;
+            bid.ExpertId= (int)bidDto.ExpertId;
             bid.ProposalStatus= bidDto.ProposalStatus;
             await _appDbContext.SaveChangesAsync(cancellationToken);
         }

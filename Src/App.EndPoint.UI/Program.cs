@@ -3,6 +3,7 @@ using App.Domain.AppServices.Order;
 using App.Domain.AppServices.Service;
 using App.Domain.AppServices.User;
 using App.Domain.Core.AppFile.Comntracts.Repositories;
+using App.Domain.Core.Cache.Service;
 using App.Domain.Core.Category.Contracts.Repositories;
 using App.Domain.Core.Order.Contracts.AppServices;
 using App.Domain.Core.Order.Contracts.Repositories;
@@ -17,10 +18,12 @@ using App.Domain.Core.User.Contracts.Services;
 using App.Domain.Core.User.Dtos;
 using App.Domain.Core.User.Entities;
 using App.Domain.Services.AppFile;
+using App.Domain.Services.Cache;
 using App.Domain.Services.Order;
 using App.Domain.Services.Service;
 using App.Domain.Services.User;
 using App.EndPoint.UI.Areas.Admin.Models.AppFile;
+using App.EndPoint.UI.MiddleWares;
 using App.EndPoint.UI.Models.Extentions;
 using App.Infrastructure.DataBase.SQL.DbContext;
 using App.Infrastructure.DataBase.SQL.SeedDate;
@@ -29,12 +32,17 @@ using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/LogIn";
     options.LogoutPath = "/Account/Logout";
 
 });
+//builder.Host.UseSerilog((context, configuration) =>
+//    configuration.ReadFrom.Configuration(context.Configuration));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -53,7 +61,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole<int>>(
            options.Password.RequiredLength = 6;
            options.Password.RequiredUniqueChars = 2;
 
-       }).AddEntityFrameworkStores<AppDbContext>();
+       }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
 #region AppFile
 builder.Services.AddScoped<IAppFileCommandRepository, AppFileCommandRepository>();
@@ -123,9 +131,10 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 #endregion User
 
 builder.Services.AddScoped<IdentitySeeder>();
-
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<ICacheService, CacheService>();
 var app = builder.Build();
-
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

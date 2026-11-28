@@ -165,7 +165,7 @@ public partial class AppDbContext : IdentityDbContext<AppUser,IdentityRole<int>,
             entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .IsFixedLength();
-
+            entity.HasMany(e => e.Orders).WithOne(e => e.Service).HasForeignKey(e => e.ServiceId);
             entity.HasOne(d => d.Category).WithMany(p => p.Services)
                 .HasForeignKey(d => d.CategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)

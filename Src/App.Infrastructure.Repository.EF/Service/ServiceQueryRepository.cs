@@ -19,6 +19,7 @@ public class ServiceQueryRepository : IServiceQueryRepository
     {
         var service = await _appDbContext.Services.Where(x => !x.IsDeleted).Select(s => new ServiceDto()
         {
+            Id= s.Id,
           Disctiption = s.Disctiption,
             Name = s.Name,
          BasePrice = s.BasePrice,
@@ -31,6 +32,7 @@ public class ServiceQueryRepository : IServiceQueryRepository
     {
         var service = await _appDbContext.Services.Where(x => !x.IsDeleted && x.Id==id).Select(s => new ServiceDto()
         {
+            Id= s.Id,
             Disctiption = s.Disctiption,
             Name = s.Name,
             BasePrice = s.BasePrice,
@@ -43,7 +45,7 @@ public class ServiceQueryRepository : IServiceQueryRepository
     public async Task<ServiceDto?> Get(string name, CancellationToken cancellationToken)
     {
         var service = await _appDbContext.Services.Where(x => !x.IsDeleted && x.Name == name).Select(s => new ServiceDto()
-        {
+        {Id = s.Id,
             Disctiption = s.Disctiption,
             Name = s.Name,
             BasePrice = s.BasePrice,

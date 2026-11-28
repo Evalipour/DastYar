@@ -11,7 +11,7 @@ namespace App.Domain.Core.Order.Dtos
 
         public int OrderId { get; set; }
 
-        public int ExpertId { get; set; }
+        public int? ExpertId { get; set; }
 
         public DateTime CreatedAt { get; set; }
 

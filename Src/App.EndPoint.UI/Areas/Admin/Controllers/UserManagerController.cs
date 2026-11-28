@@ -2,6 +2,7 @@
 using App.Domain.Core.AppFile.Dtos;
 using App.Domain.Core.User.Contracts.AppServices;
 using App.Domain.Core.User.Dtos;
+using App.Domain.Core.User.Entities;
 using App.Domain.Core.User.Enums;
 using App.EndPoint.UI.Areas.Admin.Models;
 using App.EndPoint.UI.Areas.Admin.Models.AppFile;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
 using System.IO;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace App.EndPoint.UI.Areas.Admin.Controllers
@@ -19,18 +21,18 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
     [Authorize(Roles = "AdminRole")]
     public class UserManagerController : Controller
     {
-        private readonly SignInManager<IdentityUser<int>> _signInManager;
-        private readonly UserManager<IdentityUser<int>> _userManager;
-        private readonly RoleManager<IdentityUser<int>> _roleManager;
+        private readonly SignInManager<AppUser> _signInManager;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly RoleManager<IdentityRole<int>> _roleManager;
         private readonly IAdminAppService _adminAppService;
         private readonly IAppFileStorageService _appFileStorageService;
         private readonly IAppFileAppService _appFileAppService;
         private readonly IFileTypeAppService _fileTypeAppService;
         private readonly ILogger<UserManagerController> _logger;
 
-        public UserManagerController(SignInManager<IdentityUser<int>> signInManager,
-            UserManager<IdentityUser<int>> userManager,
-            RoleManager<IdentityUser<int>> roleManager,
+        public UserManagerController(SignInManager<AppUser> signInManager,
+            UserManager<AppUser> userManager,
+            RoleManager<IdentityRole<int>> roleManager,
            IAdminAppService adminAppService,
            IAppFileStorageService appFileStorageService,
            IAppFileAppService appFileAppService,
@@ -62,6 +64,7 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
                 PhoneNumber = user.PhoneNumber,
                 Role = user.Role.ToString(),
             }).ToList();
+           
 
             //foreach (var user in users)
             //{
@@ -81,13 +84,15 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
             return View(model);
         }
         [HttpGet]
-        public async Task<IActionResult> ChangePassword(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> ChangePassword( CancellationToken cancellationToken)
         {
+
             _logger.LogTrace("start method {methodName}", nameof(ChangePassword));
-            var user = await _adminAppService.Get(id, cancellationToken);
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var user = await _adminAppService.Get(userId, cancellationToken);
             var model = new ChangePasswordViewModel()
             {
-                Id = id,
+                Id = userId,
                 UserName = user.UserName,
             };
             _logger.LogTrace("finish method {methodName}", nameof(ChangePassword));
@@ -128,7 +133,7 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
             return RedirectToAction("Index");
         }
 
-        [HttpPost]
+        [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
             var user = await _userManager.FindByIdAsync(id.ToString());

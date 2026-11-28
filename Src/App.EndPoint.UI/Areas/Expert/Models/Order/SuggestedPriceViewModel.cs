@@ -7,7 +7,6 @@ namespace App.EndPoint.UI.Areas.Expert.Models.Order
 {
     public class SuggestedPriceViewModel
     {
-        [ReadOnly(true)]
         [Display(Name = "شناسه سفارش")]
         public int OrderId { get; set; }
 

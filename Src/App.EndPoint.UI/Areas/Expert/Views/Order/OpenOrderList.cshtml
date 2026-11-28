@@ -55,7 +55,9 @@
                     {
                         <tr>
                             <td>@row</td>
-                            <td>@item.OrderId</td>
+                            <td>@item.OrderId
+                             
+                            </td>
                             <td> @item.ServiceName </td>
                             <td>  @item.ExpertUserName </td>
                             <td>@item.CustomerUserName</td>
@@ -68,9 +70,9 @@
                             <td>@item.OrderStatus</td>
                             <td>@item.PrefferedDateTime</td>
                             <td>
-                                <form asp-area="Expert" asp-controller="Order" asp-action="ChooseOrder" asp-route-id="@item.OrderId" method="get" > 
-                                    <button type="submit" class=" btn btn-primary" onsubmit="return confirm('آیا از انتخاب این سفارش مطمئن هستید؟');">انتخاب</button>
-                                </form>
+                                <a asp-area="Expert" asp-controller="Order" asp-action="ChooseOrder" asp-route-orderId="@item.OrderId"  > 
+                                    <button type="submit" class=" btn btn-primary">انتخاب</button>
+                                </a>
                             </td>
                         </tr>
                         row++;

@@ -19,7 +19,7 @@
     <div class="mb-3">
         <label class="form-label" asp-for="LastName">  </label>
         <input type="text" class="form-control" asp-for="LastName" />
-        <span asp-validation-for="UserName" class="text-danger"></span>
+        <span asp-validation-for="LastName" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="Email">  </label>
@@ -41,8 +41,8 @@
         <input type="file" class="form-control" asp-for="File" accept="image/*" />
     </div>
     <div class="mb-3">
-        <label class="form-label" asp-for="File">نام فایل</label>
-        <input type="file" class="form-control" asp-for="File" accept="image/*" />
+        <label class="form-label" asp-for="FileName">نام فایل</label>
+        <input type="text" class="form-control" asp-for="FileName" accept="image/*" />
     </div>
     <div class="mb-3">
         <label class="form-label" asp-for="DiscriptionFile">توضیحات مربوط به عکس</label>

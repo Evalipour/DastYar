@@ -61,11 +61,12 @@ namespace App.EndPoint.UI.Areas.Customer.Controllers
             {
                 var bids = await _bidAppService.GetAllByOrderId( item.Id, cancellationToken);
                 var acceptedBid = bids.FirstOrDefault( x => x.ProposalStatus == ProposalStatusEnum.Accepted);
-                var expert = acceptedBid == null? null: await _expertAppService.Get( acceptedBid.ExpertId, cancellationToken);
+                var expert = acceptedBid == null? null: await _expertAppService.GetByExpertId( acceptedBid.ExpertId, cancellationToken);
                 var orderViewModel = new OrderOutPutCustomeViewModel()
                 {
                     CustomerId = customerId,
                     Id = item.Id,
+                    ServiceId = item.ServiceId,
                     OrderStatus = item.OrderStatus,
                     BasePrice = item.BasePrice,
                     Discription = item.Discription,
@@ -116,29 +117,36 @@ namespace App.EndPoint.UI.Areas.Customer.Controllers
             var model = new OrderCustomerViewModel();
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var customer = await _customerAppService.Get(userId, cancellationToken);
+          
             model.CustomerId = customer.Id;
-            var services = (await _serviceAppService.GetAll(cancellationToken)).Select(x => new SelectListItem
+            ViewBag.Services = (await _serviceAppService.GetAll(cancellationToken)).Select(x => new SelectListItem
             {
                 Text = x.Name,
                 Value = x.Id.ToString()
             });
-            ViewBag.Services = services;
             return View(model);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(OrderCustomerViewModel model, CancellationToken cancellationToken)
         {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var customer = await _customerAppService.Get(userId, cancellationToken);
 
+            if (customer == null)
+                return Forbid();
 
             if (!ModelState.IsValid)
             {
                 ModelState.AddModelError(string.Empty, "اطلاعات ورودی نامعتبر");
-                var service = await _serviceAppService.GetAll(cancellationToken);
-                ViewBag.Service = service;
+                ViewBag.Services = (await _serviceAppService.GetAll(cancellationToken)).Select(x => new SelectListItem
+                {
+                    Text = x.Name,
+                    Value = x.Id.ToString()
+                });
                 return View(model);
             }
-            if (model.CustomerId != int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)))
+            if(model.CustomerId!=customer.Id )
             {
                 ModelState.AddModelError(string.Empty, "خطا در فرایند احراز هویت");
                 return LocalRedirect("~/");
@@ -146,8 +154,11 @@ namespace App.EndPoint.UI.Areas.Customer.Controllers
             if (model.PrefferedDateTime <= DateTime.Now)
             {
                 ModelState.AddModelError(string.Empty, "زمان انجام کار باید در آینده باشد");
-                var service = await _serviceAppService.GetAll(cancellationToken);
-                ViewBag.Service = service;
+                ViewBag.Services = (await _serviceAppService.GetAll(cancellationToken)).Select(x => new SelectListItem
+                {
+                    Text = x.Name,
+                    Value = x.Id.ToString()
+                });
                 return View(model);
             }
             var services = await _serviceAppService.GetAll(cancellationToken);
@@ -157,17 +168,16 @@ namespace App.EndPoint.UI.Areas.Customer.Controllers
                 ModelState.AddModelError(
                     nameof(model.ServiceId),
                     "خدمت انتخاب‌شده معتبر نیست.");
-                var service = await _serviceAppService.GetAll(cancellationToken);
-                ViewBag.Service = service;
+                ViewBag.Services = (await _serviceAppService.GetAll(cancellationToken)).Select(x => new SelectListItem
+                {
+                    Text = x.Name,
+                    Value = x.Id.ToString()
+                });
                 return View(model);
             }
             else
             {
-                var userId = int.Parse( User.FindFirstValue(ClaimTypes.NameIdentifier));
-                var customer = await _customerAppService.Get( userId, cancellationToken);
-                if (customer == null)
-                    return Forbid();
-
+              
               
                 var result = await _orderAppService.Set(customer.Id, model.Discription, model.PrefferedDateTime, model.ServiceId, cancellationToken);
                 TempData["SuccessMessage"] = $"سفارش شما با شناسه {result} با موفقیت ثبت شد.";
@@ -196,7 +206,7 @@ namespace App.EndPoint.UI.Areas.Customer.Controllers
             var bids = await _bidAppService.GetAllByOrderId(orderId, cancellationToken);
             foreach (var bid in bids)
             {
-                var expert = await _expertAppService.Get(bid.ExpertId, cancellationToken);
+                var expert = await _expertAppService.GetByExpertId(bid.ExpertId, cancellationToken);
                 var model = new BidViewModel()
                 {
                     Id = bid.Id,

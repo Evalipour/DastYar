@@ -62,7 +62,7 @@
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">منوی پروفایل</h6>
                         <a class="collapse-item" href="buttons.html">پروفایل</a>
-                        <a class="collapse-item" asp-area="Admin" asp-controller="UserManager" asp-action="ChangPassword">رمز عبور</a>
+                        <a class="collapse-item" asp-area="Admin" asp-controller="UserManager" asp-action="ChangePassword">رمز عبور</a>
                     </div>
                 </div>
             </li>
@@ -89,20 +89,12 @@
                 مدیریت کاربران
             </div>
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUsers">
-                    <i class="fas fa-fw fa-users"></i>
-                    <span>کاربران</span>
+                <a class="nav-link" class="collapse-item" asp-area="Admin" asp-controller="UserManager" asp-action="Index">
+                    <i class="fas fa-fw fa-trademark"></i>
+                    <span> نمایش کاربران</span>
                 </a>
-                <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers"
-                     data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">منوی کابران:</h6>
-                        <a class="collapse-item" asp-area="Admin" asp-controller="UserManager" asp-action="Index">ادمین</a>
-                        <a class="collapse-item" href="utilities-border.html">متخصص</a>
-                        <a class="collapse-item" href="utilities-animation.html">مشتری</a>
-                    </div>
-                </div>
             </li>
+           
 
             <!-- Divider -->
             <hr class="sidebar-divider">

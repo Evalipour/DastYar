@@ -41,17 +41,17 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Customer.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateProfile(int userId, CancellationToken cancellationToken)
+        public async Task<IActionResult> UpdateProfile( CancellationToken cancellationToken)
         {
             var id= int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var user = await _userManager.FindByIdAsync(userId.ToString());
+            var user = await _userManager.FindByIdAsync(id.ToString());
             if (user == null)
             {
                 return NotFound();
             }
             var model = new UpdateProfileViewModel()
             {
-                UserId = userId,
+                UserId = id,
                 Address = user.Address,
                 Email = user.Email,
                 LastName = user.LastName,
@@ -78,6 +78,7 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Customer.Controllers
 
                 var appFileDto = new AppFileDto()
                 {
+
                     Name = model.FileName,
                     Path = pathFile,
                     CreatedAt = DateTime.Now,
@@ -86,7 +87,7 @@ namespace App.EndPoint.Mvc.ShopUI.Areas.Customer.Controllers
                     FileTypeId = fileTypeId,
                 };
                 var fileId = await _appFileAppService.Add(appFileDto, cancellationToken);
-                await _customerAppService.Update(model.UserId, model.Name, model.PhoneNumber, model.Email, model.UserName, model.Address, fileId, cancellationToken);
+                await _customerAppService.Update(model.UserId, model.Name, model.PhoneNumber, model.Email, model.UserName, model.Address,model.LastName ,fileId, cancellationToken);
                 return View("Index");
             }
             else

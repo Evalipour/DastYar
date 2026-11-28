@@ -35,7 +35,7 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
             var bids = new List<BidOutPutViewModel>();
             foreach (var item in model)
             {
-                var expert = await _expertAppService.Get(item.ExpertId, cancellationToken);
+                var expert = await _expertAppService.GetByExpertId(item.ExpertId, cancellationToken);
                 var bid = new BidOutPutViewModel()
                 {
                     Id = item.Id,
@@ -68,7 +68,7 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
                 var bids = new List<BidOutPutViewModel>();
                 foreach (var item in model)
                 {
-                    var expert = await _expertAppService.Get(item.ExpertId, cancellationToken);
+                    var expert = await _expertAppService.GetByExpertId(item.ExpertId, cancellationToken);
                     var bid = new BidOutPutViewModel()
                     {
                         Id = item.Id,
@@ -95,7 +95,7 @@ namespace App.EndPoint.UI.Areas.Admin.Controllers
         public async Task<IActionResult> Update(int id, CancellationToken cancellationToken)
         {
             var order = await _bidAppService.Get(id, cancellationToken);
-            var expert = await _expertAppService.Get(order.ExpertId, cancellationToken);
+            var expert = await _expertAppService.GetByExpertId(order.ExpertId, cancellationToken);
 
             var bidViewModel = new BidOutPutViewModel()
             {

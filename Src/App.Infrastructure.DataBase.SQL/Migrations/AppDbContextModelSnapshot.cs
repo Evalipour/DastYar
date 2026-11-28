@@ -208,7 +208,7 @@ namespace App.Infrastructure.DataBase.SQL.Migrations
                         .HasColumnType("nchar(1000)")
                         .IsFixedLength();
 
-                    b.Property<int>("ExpertId")
+                    b.Property<int?>("ExpertId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
@@ -737,8 +737,7 @@ namespace App.Infrastructure.DataBase.SQL.Migrations
                     b.HasOne("App.Domain.Core.User.Entities.Expert", "Expert")
                         .WithMany()
                         .HasForeignKey("ExpertId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("App.Domain.Core.Service.Entities.Service", "Service")
                         .WithMany("Orders")

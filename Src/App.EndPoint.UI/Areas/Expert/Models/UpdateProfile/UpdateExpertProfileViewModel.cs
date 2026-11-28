@@ -5,7 +5,6 @@ namespace App.EndPoint.UI.Areas.Expert.Models.UpdateProfile
 {
     public class UpdateExpertProfileViewModel
     {
-        [ReadOnly(true)]
         [Display(Name = "شناسه کاربر")]
         public int UserId { get; set; }
 

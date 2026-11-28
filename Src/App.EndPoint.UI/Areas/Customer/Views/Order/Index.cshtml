@@ -37,7 +37,7 @@
                         <th scope="col">شناسه مشتری</th>
                         <th scope="col">شناسه خدمات</th>
                         <th scope="col">وضعیت سفارش</th>
-                        <th scope="col">شناسه متخصص</th>
+                        <th scope="col">نام کاربری متخصص</th>
                         <th scope="col">قیمت پایه</th>
                         <th scope="col">تاریخ ایجاد</th>
                         <th scope="col">توضیحات</th>
@@ -56,7 +56,7 @@
                         <th scope="col">شناسه مشتری</th>
                         <th scope="col">شناسه خدمات</th>
                         <th scope="col">وضعیت سفارش</th>
-                        <th scope="col">شناسه متخصص</th>
+                        <th scope="col">نام کاربری متخصص</th>
                         <th scope="col">قیمت پایه</th>
                         <th scope="col">تاریخ ایجاد</th>
                         <th scope="col">توضیحات</th>
@@ -77,16 +77,13 @@
                             <td>@item.Id</td>
                             <td>
                                 @item.CustomerId
-                                <a asp-area="Admin" asp-controller="Customer" asp-action="Detail" asp-route-id="@item.CustomerId" class="btn  btn-danger "> مشاهده </a>
                             </td>
                             <td>
                                 @item.ServiceId
-                                <a asp-area="Admin" asp-controller="Service" asp-action="Detail" asp-route-id="@item.ServiceId" class="btn  btn-danger "> مشاهده </a>
                             </td>
                             <td>@item.OrderStatus</td>
                             <td>
                                 @item.ExpertUserName
-                                <a asp-area="Admin" asp-controller="Expert" asp-action="Detail" asp-route-id="@item.ExpertUserName" class="btn  btn-danger "> مشاهده </a>
                             </td>
                             <td>@item.BasePrice</td>
                             <td>@item.CreatedAt</td>

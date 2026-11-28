@@ -32,6 +32,7 @@ public class AdminQueryRepository:IAdminQueryRepository
             SubmitDate = s.SubmitDate,
             UserName = s.UserName,
             IsActive = s.IsActive,
+            Role=s.Role,
         }).ToListAsync(cancellationToken);
         _logger.LogInformation("Read Users from DataBase in {name} methode in Adminquery Repository", "GetAll");
         _logger.LogTrace("finish method {name} of AdminqueryRepository", "GetAll");
@@ -54,6 +55,7 @@ public class AdminQueryRepository:IAdminQueryRepository
             SubmitDate = s.SubmitDate,
             UserName = s.UserName,
             IsActive = s.IsActive,
+            Role=s.Role,
         }).SingleOrDefaultAsync(cancellationToken);
         _logger.LogInformation("Read Users from DataBase in {name} methode in Adminquery Repository", nameof(Get));
         _logger.LogTrace("finish method {name} of AdminqueryRepository", nameof(Get));
@@ -73,6 +75,7 @@ public class AdminQueryRepository:IAdminQueryRepository
             SubmitDate = s.SubmitDate,
             UserName = s.UserName,
             IsActive = s.IsActive,
+            Role=s.Role,
         }).SingleOrDefaultAsync(cancellationToken);
         return user;
     }
